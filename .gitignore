@@ -11,3 +11,4 @@ citysense-jupyter/data/
 citysense-jupyter/*.parquet
 citysense-jupyter/*.zip
 citysense-jupyter/artifacts/model_family_comparison/*.npz
+citysense-jupyter/*.json
