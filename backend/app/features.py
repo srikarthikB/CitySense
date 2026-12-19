@@ -1,6 +1,7 @@
 from pathlib import Path
 import logging
 import pickle
+from threading import Lock
 import pandas as pd
 
 MODELS_DIR = Path(__file__).parent.parent / "models"
@@ -14,6 +15,7 @@ grid_time_history = None
 grid_weekend_history = None
 GRID_CATEGORIES = None
 TIME_CATEGORIES = pd.Index(["Afternoon", "Evening", "Morning", "Night"])
+_lookups_lock = Lock()
 
 def load_lookups():
     global grid_lookup
@@ -25,24 +27,58 @@ def load_lookups():
     global GRID_CATEGORIES
 
     if grid_lookup is None:
-        logger.debug("Loading grid lookup")
+        with _lookups_lock:
+            if grid_lookup is None:
+                logger.debug("Loading grid lookup")
 
-        with open(MODELS_DIR / "grid_lookup.pkl", "rb") as file:
-            grid_lookup = pickle.load(file)
+                with open(MODELS_DIR / "grid_lookup.pkl", "rb") as file:
+                    loaded_grid_lookup = pickle.load(file)
 
-        logger.debug("Loading historical lookup tables")
+                logger.debug("Loading historical lookup tables")
 
-        with open(MODELS_DIR / "historical_lookups.pkl", "rb") as file:
-            (
-                grid_history,
-                grid_hour_history,
-                grid_day_history,
-                grid_time_history,
-                grid_weekend_history
-            ) = pickle.load(file)
+                with open(MODELS_DIR / "historical_lookups.pkl", "rb") as file:
+                    (
+                        loaded_grid_history,
+                        loaded_grid_hour_history,
+                        loaded_grid_day_history,
+                        loaded_grid_time_history,
+                        loaded_grid_weekend_history
+                    ) = pickle.load(file)
 
-        GRID_CATEGORIES = grid_lookup["grid_id"].astype("category").cat.categories
-        logger.debug("Grid and historical lookup tables loaded")
+                loaded_grid_categories = (
+                    loaded_grid_lookup["grid_id"].astype("category").cat.categories
+                )
+
+                grid_history = loaded_grid_history
+                grid_hour_history = loaded_grid_hour_history
+                grid_day_history = loaded_grid_day_history
+                grid_time_history = loaded_grid_time_history
+                grid_weekend_history = loaded_grid_weekend_history
+                GRID_CATEGORIES = loaded_grid_categories
+                # Publish the sentinel last, after every dependent value is ready.
+                grid_lookup = loaded_grid_lookup
+                logger.debug("Grid and historical lookup tables loaded")
+
+def are_lookups_ready():
+    """Check lookup state without triggering lazy initialization."""
+    with _lookups_lock:
+        try:
+            return (
+                grid_lookup is not None
+                and not grid_lookup.empty
+                and {"grid_id", "lat_grid", "lon_grid"}.issubset(grid_lookup.columns)
+                and all(table is not None and hasattr(table, "get") for table in (
+                    grid_history,
+                    grid_hour_history,
+                    grid_day_history,
+                    grid_time_history,
+                    grid_weekend_history,
+                ))
+                and GRID_CATEGORIES is not None
+                and len(GRID_CATEGORIES) > 0
+            )
+        except Exception:
+            return False
 
 def get_nearest_grid(latitude, longitude):
     load_lookups()

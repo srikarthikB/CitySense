@@ -1,4 +1,6 @@
 from fastapi import FastAPI, HTTPException
+from app import features as feature_resources
+from app import geography, model as model_resources
 from app.features import create_inference_row
 from app.geography import get_borough_at_point
 from app.model import predict_probability
@@ -17,6 +19,29 @@ app.add_middleware(
 @app.get("/")
 def root():
     return {"message": "CitySense API is running"}
+
+@app.get("/ready")
+def readiness():
+    """Report whether prediction resources have already loaded successfully."""
+    try:
+        model_is_usable = model_resources.is_model_ready()
+        lookups_are_usable = feature_resources.are_lookups_ready()
+        boroughs_are_loaded = (
+            geography.load_borough_features.cache_info().currsize > 0
+            and bool(geography.load_borough_features())
+        )
+    except Exception:
+        model_is_usable = False
+        lookups_are_usable = False
+        boroughs_are_loaded = False
+
+    if not (model_is_usable and lookups_are_usable and boroughs_are_loaded):
+        raise HTTPException(
+            status_code=503,
+            detail="Prediction resources are not ready",
+        )
+
+    return {"status": "ready"}
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict(request: PredictionRequest):
