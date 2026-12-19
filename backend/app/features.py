@@ -1,8 +1,10 @@
 from pathlib import Path
+import logging
 import pickle
 import pandas as pd
 
 MODELS_DIR = Path(__file__).parent.parent / "models"
+logger = logging.getLogger(__name__)
 
 grid_lookup = None
 grid_history = None
@@ -22,17 +24,13 @@ def load_lookups():
     global grid_weekend_history
     global GRID_CATEGORIES
 
-    print("DEBUG: load_lookups() started", flush=True)
-
     if grid_lookup is None:
-        print("DEBUG: loading grid_lookup.pkl", flush=True)
+        logger.debug("Loading grid lookup")
 
         with open(MODELS_DIR / "grid_lookup.pkl", "rb") as file:
             grid_lookup = pickle.load(file)
 
-        print("DEBUG: grid_lookup loaded", flush=True)
-
-        print("DEBUG: loading historical_lookups.pkl", flush=True)
+        logger.debug("Loading historical lookup tables")
 
         with open(MODELS_DIR / "historical_lookups.pkl", "rb") as file:
             (
@@ -43,13 +41,8 @@ def load_lookups():
                 grid_weekend_history
             ) = pickle.load(file)
 
-        print("DEBUG: historical lookups loaded", flush=True)
-
         GRID_CATEGORIES = grid_lookup["grid_id"].astype("category").cat.categories
-
-        print("DEBUG: categories created", flush=True)
-
-    print("DEBUG: load_lookups() finished", flush=True)
+        logger.debug("Grid and historical lookup tables loaded")
 
 def get_nearest_grid(latitude, longitude):
     load_lookups()

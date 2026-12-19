@@ -1,10 +1,18 @@
 from fastapi import FastAPI, HTTPException
 from app.features import create_inference_row
+from app.geography import get_borough_at_point
 from app.model import predict_probability
 from app.schemas import PredictionRequest, PredictionResponse
-from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="CitySense API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def root():
@@ -12,8 +20,8 @@ def root():
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict(request: PredictionRequest):
-    if not (40.49 <= request.latitude <= 40.91 and -74.26 <= request.longitude <= -73.71):
-        raise HTTPException(status_code=400, detail="Location is outside the supported CitySense area")
+    if not get_borough_at_point(request.latitude, request.longitude):
+        raise HTTPException(status_code=400, detail="Location is outside the supported NYC boroughs")
     features = create_inference_row(
         request.latitude,
         request.longitude,

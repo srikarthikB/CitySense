@@ -1,30 +1,26 @@
 from pathlib import Path
+import logging
 import xgboost as xgb
 
 MODEL_PATH = Path(__file__).parent.parent / "models" / "citysense_final_model.json"
+logger = logging.getLogger(__name__)
 
 model = None
 
 def get_model():
     global model
 
-    print("DEBUG: get_model() started", flush=True)
-
     if model is None:
-        print("DEBUG: loading XGBoost model", flush=True)
-
         if not MODEL_PATH.exists():
             raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
 
-        print(
-            f"DEBUG: model size = {MODEL_PATH.stat().st_size / (1024 * 1024):.2f} MB",
-            flush=True
-        )
+        model_size_mb = MODEL_PATH.stat().st_size / (1024 * 1024)
+        logger.info("Loading XGBoost model (%.2f MB)", model_size_mb)
 
         model = xgb.Booster()
         model.load_model(MODEL_PATH)
 
-        print("DEBUG: XGBoost model loaded", flush=True)
+        logger.info("XGBoost model loaded")
 
     return model
 
