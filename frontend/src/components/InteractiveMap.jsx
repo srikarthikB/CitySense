@@ -6,19 +6,34 @@ import {
     useMap,
     useMapEvents
 } from 'react-leaflet'
-import { useEffect, useRef, useState } from 'react'
+import L from 'leaflet'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import boroughData from '../data/nyc-boroughs.json'
 import { getBoroughAtPoint } from '../utils/boroughs'
+import { getBoroughColor, getBoroughDisplayName } from '../constants/boroughs'
 import { reverseGeocode } from '../services/geocodingService'
 import 'leaflet/dist/leaflet.css'
 
-const CITY_BOUNDS = [[40.49, -74.26], [40.91, -73.71]]
+const CITY_BOUNDS = L.geoJSON(boroughData).getBounds()
+const OVERVIEW_CENTER = CITY_BOUNDS.getCenter()
+const MAP_BOUNDS = CITY_BOUNDS.pad(0.08)
 
 function MapController({ selectedBounds, selectedLocation, mapView }) {
     const map = useMap()
     useEffect(() => {
         if (mapView === 'boroughs') {
-            map.fitBounds(CITY_BOUNDS)
+            // Derive the overview zoom from the real map viewport and borough
+            // GeoJSON so every borough remains visible at every screen size.
+            const overviewMinZoom = map.getBoundsZoom(
+                CITY_BOUNDS,
+                false,
+                L.point(8, 8)
+            )
+            map.setMinZoom(overviewMinZoom)
+            map.fitBounds(CITY_BOUNDS, {
+                padding: [8, 8],
+                maxZoom: overviewMinZoom
+            })
         } else if (selectedBounds) {
             map.fitBounds(selectedBounds)
         }
@@ -89,33 +104,36 @@ function InteractiveMap({
     onLocationSelect,
     selectedBorough,
     selectedLocation,
-    onReturnToOverview
+    onReturnToOverview,
+    hoveredBorough,
+    onBoroughHover
 }) {
-    const [selectedBounds, setSelectedBounds] = useState(null)
     const [validationError, setValidationError] = useState(null)
 
     const selectedLocationBorough = selectedLocation
         ? getBoroughAtPoint(selectedLocation.latitude, selectedLocation.longitude)
         : null
 
-    return (
+    const selectedBounds = useMemo(() => {
+        if (mapView !== 'detail' || !selectedBorough) return null
+        const selectedFeature = boroughData.features.find(
+            feature => feature.properties.boroname === selectedBorough
+        )
+        return selectedFeature ? L.geoJSON(selectedFeature).getBounds() : null
+    }, [mapView, selectedBorough])
+
+    const mapContent = (
         <>
             {validationError && <div role="alert">{validationError}</div>}
-            {mapView === 'detail' && (
-                <button
-                    type="button"
-                    onClick={() => {
-                        setValidationError(null)
-                        onReturnToOverview()
-                    }}
-                >
-                    Back to boroughs
-                </button>
-            )}
             <MapContainer
-                center={[40.7128, -74.0060]}
+                center={OVERVIEW_CENTER}
                 zoom={12}
+                zoomSnap={0.25}
+                maxBounds={MAP_BOUNDS}
+                maxBoundsViscosity={1}
+                zoomControl={false}
                 style={{ height: '500px', width: '100%' }}
+                className={mapView === 'boroughs' ? 'cs-leaflet-container map-mode-boroughs' : 'cs-leaflet-container'}
                 // maxBounds={NYC_BOUNDS}
                 // maxBoundsViscosity={1}
             >
@@ -131,12 +149,10 @@ function InteractiveMap({
                     selectedBorough={selectedBorough}
                     selectedLocation={selectedLocation}
                 />
-                {mapView === 'detail' && (
-                    <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    />
-                )}
+                <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
                 {mapView === 'detail' &&
                     selectedLocation &&
                     selectedLocationBorough === selectedBorough && (
@@ -150,19 +166,87 @@ function InteractiveMap({
                 {mapView === 'boroughs' && (
                     <GeoJSON
                         data={boroughData}
+                        style={feature => {
+                            const borough = feature.properties.boroname
+                            const colors = getBoroughColor(borough)
+                            const isHovered = hoveredBorough === borough
+                            return {
+                                color: '#171712',
+                                weight: isHovered ? 2.5 : 1.5,
+                                opacity: 0.92,
+                                fillColor: isHovered ? colors.hoverFill : colors.fill,
+                                fillOpacity: isHovered ? 0.82 : 0.68
+                            }
+                        }}
                         onEachFeature={(feature, layer) => {
+                            const borough = feature.properties.boroname
                             layer.on({
                                 click: () => {
                                     setValidationError(null)
-                                    onBoroughSelect(feature.properties.boroname)
-                                    setSelectedBounds(layer.getBounds())
-                                }
+                                    onBoroughSelect(borough)
+                                },
+                                mouseover: () => onBoroughHover?.(borough),
+                                mouseout: () => onBoroughHover?.(null)
                             })
+                            layer.bindTooltip(
+                                `<span class="cs-borough-tooltip-name">${getBoroughDisplayName(borough)}</span><span class="cs-borough-tooltip-hint">Click to explore streets</span>`,
+                                {
+                                    className: 'cs-borough-tooltip',
+                                    direction: 'top',
+                                    sticky: true,
+                                    opacity: 1
+                                }
+                            )
                         }}
                     />
                 )}
             </MapContainer>
         </>
+    )
+
+    return (
+        <div className={`cs-map-stage ${mapView === 'boroughs' ? 'is-overview' : 'is-detail'}`}>
+            <div className="cs-map-overlay-top">
+                <div className="cs-map-overlay-left">
+                    <span className="cs-map-mode-caption">
+                        {mapView === 'detail' ? 'BOROUGH DETAIL' : 'NYC BOROUGH OVERVIEW'}
+                    </span>
+                    {mapView === 'detail' && selectedBorough && (
+                        <span className="cs-map-active-borough">
+                            <span
+                                className="cs-swatch cs-swatch--sm"
+                                style={{ backgroundColor: getBoroughColor(selectedBorough).fill }}
+                                aria-hidden="true"
+                            />
+                            {getBoroughDisplayName(selectedBorough)}
+                        </span>
+                    )}
+                    {mapView === 'detail' && (
+                        <button
+                            type="button"
+                            className="cs-map-back-btn"
+                            onClick={() => {
+                                setValidationError(null)
+                                onReturnToOverview()
+                            }}
+                        >
+                            Back to boroughs
+                        </button>
+                    )}
+                </div>
+            </div>
+            {mapContent}
+            {mapView === 'boroughs' && (
+                <div className="cs-map-legend" aria-label="Borough map key">
+                    {['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'].map(borough => (
+                        <span className="cs-legend-item" key={borough}>
+                            <span className="cs-swatch cs-swatch--sm" style={{ backgroundColor: getBoroughColor(borough).fill }} aria-hidden="true" />
+                            {getBoroughDisplayName(borough)}
+                        </span>
+                    ))}
+                </div>
+            )}
+        </div>
     )
 }
 

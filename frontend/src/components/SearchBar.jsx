@@ -128,7 +128,7 @@ function SearchBar({ placeholderText, onLocationSelect, selectedLocation }) {
         : undefined
 
     return (
-        <div>
+        <div className="cs-search">
             <div className="search-container">
                 <input
                     type="text"
