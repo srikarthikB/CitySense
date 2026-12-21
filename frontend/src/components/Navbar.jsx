@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import citySenseLogo from '../assets/citysense-logo.png'
+import citySenseLogo from '../assets/citysense-logo-mark.png'
 
 function Arrow() {
     return (
@@ -97,7 +97,7 @@ function Navbar() {
                         aria-label="CitySense home"
                     >
                         <img
-                            className="nav-logo-image"
+                            className="cs-logo-image cs-logo-image--navbar"
                             src={citySenseLogo}
                             alt="CitySense"
                         />

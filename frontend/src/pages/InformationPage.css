@@ -1,0 +1,1053 @@
+/* ==========================================================================
+   About Page (InformationPage): Extended CitySense Design System
+   Uses existing tokens, fonts (Anton, IBM Plex Sans, IBM Plex Mono), and
+   restrained corner radii. Does not alter homepage, navbar, or footer.
+   ========================================================================== */
+
+.cs-about-page {
+    background: var(--cs-obsidian);
+    color: var(--cs-parchment);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.cs-about-main {
+    width: 100%;
+    margin-top: -84px;
+    background: var(--cs-obsidian);
+}
+
+@media (min-width: 761px) {
+    .cs-about-main {
+        margin-top: -90px;
+    }
+}
+
+.cs-about-container {
+    width: min(100% - 40px, 1200px);
+    margin: 0 auto;
+}
+
+.cs-about-section {
+    position: relative;
+    scroll-margin-top: 152px;
+}
+
+.cs-about-section--intro {
+    background: var(--cs-obsidian);
+}
+
+.cs-about-section--workflow {
+    padding: clamp(64px, 8vw, 108px) 0;
+    background: var(--cs-obsidian-deep);
+    border-top: 1px solid var(--cs-border-subtle);
+    border-bottom: 1px solid var(--cs-border-subtle);
+}
+
+.cs-about-section--developer {
+    padding: clamp(56px, 6.5vw, 88px) 0;
+    background: #1b1812;
+}
+
+/* ---------- Hero Introduction Band ---------- */
+
+.cs-about-hero-band {
+    position: relative;
+    width: 100%;
+    background: var(--cs-obsidian-deep);
+    border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-about-hero-media {
+    position: relative;
+    width: 100%;
+    min-height: clamp(430px, 58svh, 580px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--cs-obsidian-deep);
+}
+
+.cs-about-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Frame the atmospheric archival aerial East River & Chrysler panorama
+       above the hero wordmark so the headline stays crisp and uncrowded. */
+    object-position: center 12%;
+    filter: brightness(0.72) contrast(1.06) saturate(0.85);
+    user-select: none;
+    pointer-events: none;
+}
+
+.cs-about-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(18, 18, 14, 0.72) 0%, rgba(18, 18, 14, 0.24) 38%, rgba(18, 18, 14, 0.88) 78%, rgba(23, 23, 18, 1) 100%);
+    pointer-events: none;
+}
+
+.cs-about-hero-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: clamp(118px, 14vw, 168px) 0 clamp(36px, 4.5vw, 56px);
+}
+
+.cs-about-kicker {
+    margin: 0 0 12px;
+    color: var(--cs-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cs-about-display {
+    max-width: 16ch;
+    margin: 0;
+    color: var(--cs-parchment-strong);
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2.4rem, 5.4vw, 4.65rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+}
+
+.cs-about-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 20px;
+    color: var(--cs-parchment-muted);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+/* ---------- Subtle Sticky Section Rail ---------- */
+
+.cs-about-rail {
+    position: relative;
+    z-index: 40;
+    width: 100%;
+    background: rgba(18, 18, 14, 0.94);
+    border-bottom: 1px solid var(--cs-border-subtle);
+}
+
+@media (min-width: 761px) {
+    .cs-about-rail {
+        position: sticky;
+        top: 90px;
+        backdrop-filter: blur(8px);
+    }
+}
+
+.cs-about-rail-inner {
+    width: min(100% - 40px, 1200px);
+    margin: 0 auto;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cs-about-rail-title {
+    color: var(--cs-parchment-muted);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cs-about-rail-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 3vw, 32px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+}
+
+.cs-about-rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    color: var(--cs-parchment-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 160ms ease, border-color 160ms ease;
+}
+
+.cs-about-rail-link:hover {
+    color: var(--cs-parchment-strong);
+}
+
+.cs-about-rail-link.is-active {
+    color: var(--cs-parchment-strong);
+    border-bottom-color: var(--cs-brass);
+}
+
+.cs-about-rail-index {
+    color: var(--cs-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+}
+
+.cs-about-rail-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background: var(--cs-brass);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* ---------- Section 1: Editorial Body ---------- */
+
+.cs-about-body {
+    padding-top: clamp(48px, 6vw, 80px);
+    padding-bottom: clamp(64px, 7vw, 100px);
+}
+
+.cs-editorial-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    padding-bottom: clamp(48px, 6vw, 76px);
+    border-bottom: 1px solid var(--cs-border-subtle);
+}
+
+.cs-editorial-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 65ch;
+}
+
+.cs-editorial-lead {
+    color: var(--cs-parchment-strong);
+    font-size: clamp(1.125rem, 1.55vw, 1.32rem);
+    line-height: 1.62;
+    letter-spacing: 0.004em;
+}
+
+.cs-editorial-prose > p:not(.cs-editorial-lead) {
+    color: var(--cs-parchment);
+    font-size: 1rem;
+    line-height: 1.72;
+}
+
+/* Subtle model identity notes: R2-D2 (sky blue) and C-3PO (antique brass) */
+
+.cs-system-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cs-border-subtle);
+}
+
+.cs-system-note {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--cs-border-subtle);
+    border-radius: 3px;
+    background: var(--cs-surface);
+}
+
+.cs-system-note--r2d2 {
+    border-color: rgba(61, 145, 213, 0.3);
+}
+
+.cs-system-note--c3po {
+    border-color: rgba(195, 166, 106, 0.32);
+}
+
+.cs-system-note-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cs-system-emblem {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.cs-system-note--r2d2 .cs-system-emblem {
+    color: #5ca6e2;
+}
+
+.cs-system-note--c3po .cs-system-emblem {
+    color: var(--cs-brass-soft);
+}
+
+.cs-system-name {
+    display: block;
+    color: var(--cs-parchment-strong);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.cs-system-status {
+    display: block;
+    color: var(--cs-parchment-muted);
+    font-size: 0.74rem;
+    line-height: 1.35;
+}
+
+.cs-system-note p {
+    color: var(--cs-parchment-muted);
+    font-size: 0.875rem;
+    line-height: 1.58;
+}
+
+/* ---------- Editorial Chapters (1.1, 1.2, 1.3) ---------- */
+
+.cs-editorial-chapters {
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-chapter-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.36fr) minmax(0, 0.64fr);
+    gap: clamp(18px, 4vw, 64px);
+    padding: clamp(32px, 4vw, 48px) 0;
+    border-bottom: 1px solid var(--cs-border-subtle);
+}
+
+.cs-chapter-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.cs-chapter-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cs-chapter-index {
+    color: var(--cs-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+}
+
+.cs-chapter-label h2 {
+    margin: 0;
+    color: var(--cs-parchment-strong);
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: 0.015em;
+}
+
+.cs-chapter-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 65ch;
+}
+
+.cs-chapter-copy p {
+    color: var(--cs-parchment);
+    font-size: 1rem;
+    line-height: 1.72;
+}
+
+.cs-chapter-pull {
+    padding: 18px 0;
+    border-top: 1px solid var(--cs-border);
+    border-bottom: 1px solid var(--cs-border);
+    color: var(--cs-parchment-strong) !important;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: clamp(1.12rem, 1.65vw, 1.38rem) !important;
+    font-weight: 500;
+    line-height: 1.48 !important;
+    letter-spacing: 0.005em;
+}
+
+.cs-inline-ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    margin-top: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(195, 166, 106, 0.5);
+    color: var(--cs-brass-soft);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 160ms ease, border-color 160ms ease;
+}
+
+.cs-inline-ext-link:hover {
+    color: var(--cs-parchment-strong);
+    border-bottom-color: var(--cs-parchment-strong);
+}
+
+/* ---------- Shared Section Headings ---------- */
+
+.cs-section-header {
+    max-width: 68ch;
+    margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.cs-section-heading {
+    margin: 0;
+    color: var(--cs-parchment-strong);
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+}
+
+.cs-subsection-heading {
+    margin: 0;
+    color: var(--cs-parchment-strong);
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: 0.015em;
+}
+
+.cs-section-lead {
+    margin-top: 14px;
+    color: var(--cs-parchment-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+/* ---------- Real GeoJSON NYC Cartography Figure ---------- */
+
+.cs-carto-figure {
+    margin: 0;
+}
+
+.cs-carto-frame {
+    border: 1px solid var(--cs-border);
+    border-radius: 3px;
+    background: #14130f;
+    overflow: hidden;
+}
+
+.cs-carto-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--cs-border-subtle);
+    background: var(--cs-obsidian-deep);
+}
+
+.cs-carto-label {
+    color: var(--cs-parchment-strong);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.cs-carto-coords {
+    color: var(--cs-brass-soft);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.cs-carto-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #161510;
+}
+
+.cs-carto-grid line {
+    stroke: rgba(216, 203, 169, 0.07);
+    stroke-width: 1;
+}
+
+.cs-carto-grid text {
+    fill: rgba(166, 156, 132, 0.58);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+}
+
+.cs-carto-path {
+    transition: fill-opacity 180ms ease, stroke 180ms ease;
+    cursor: pointer;
+}
+
+.cs-carto-legend,
+.cs-carto-outcome-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--cs-border-subtle);
+    background: var(--cs-obsidian-deep);
+}
+
+.cs-carto-legend-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--cs-parchment-muted);
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: color 140ms ease;
+}
+
+.cs-carto-legend-btn:hover,
+.cs-carto-legend-btn.is-active {
+    color: var(--cs-parchment-strong);
+}
+
+.cs-carto-key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--cs-parchment);
+    font-size: 0.75rem;
+}
+
+.cs-carto-swatch {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 1px;
+}
+
+.cs-carto-caption {
+    margin-top: 10px;
+    color: var(--cs-parchment-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+/* ---------- Section 2: Connected Four-Stage Workflow ---------- */
+
+.cs-workflow-journey {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.cs-workflow-step-wrap {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.cs-workflow-step {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 16px;
+    border: 1px solid var(--cs-border-subtle);
+    border-radius: 3px;
+    background: var(--cs-surface);
+    color: var(--cs-parchment);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.cs-workflow-step:hover {
+    border-color: var(--cs-border-strong);
+    background: var(--cs-surface-elevated);
+}
+
+.cs-workflow-step.is-active {
+    background: var(--cs-antique);
+    border-color: var(--cs-brass);
+}
+
+.cs-workflow-step--sky.is-active {
+    border-color: #3D91D5;
+}
+
+.cs-workflow-step--rust.is-active {
+    border-color: #C65C40;
+}
+
+.cs-workflow-step-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-workflow-step-num {
+    color: var(--cs-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.cs-workflow-step--sky .cs-workflow-step-num {
+    color: #5ca6e2;
+}
+
+.cs-workflow-step--rust .cs-workflow-step-num {
+    color: #df7d61;
+}
+
+.cs-workflow-step-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--cs-border-subtle);
+}
+
+.cs-workflow-step-title {
+    color: var(--cs-parchment-strong);
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cs-workflow-step-meta {
+    color: var(--cs-parchment-muted);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    line-height: 1.35;
+}
+
+.cs-stage-connector {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    color: rgba(216, 203, 169, 0.28);
+    transition: color 160ms ease;
+}
+
+.cs-stage-connector.is-active {
+    color: var(--cs-brass);
+}
+
+.cs-stage-connector svg {
+    width: 24px;
+    height: 14px;
+}
+
+.cs-workflow-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: start;
+}
+
+.cs-stage-ledger {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--cs-border-subtle);
+}
+
+.cs-stage-ledger-item {
+    border-bottom: 1px solid var(--cs-border-subtle);
+}
+
+.cs-stage-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 14px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+.cs-stage-row:hover {
+    background: rgba(216, 203, 169, 0.03);
+}
+
+.cs-stage-row.is-active {
+    background: rgba(48, 39, 25, 0.62);
+}
+
+.cs-stage-row--sky.is-active {
+    background: rgba(61, 145, 213, 0.09);
+}
+
+.cs-stage-row--rust.is-active {
+    background: rgba(198, 92, 64, 0.09);
+}
+
+.cs-stage-row-num {
+    color: var(--cs-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding-top: 2px;
+}
+
+.cs-stage-row--sky .cs-stage-row-num {
+    color: #5ca6e2;
+}
+
+.cs-stage-row--rust .cs-stage-row-num {
+    color: #df7d61;
+}
+
+.cs-stage-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cs-stage-row-body h3 {
+    margin: 0;
+    color: var(--cs-parchment-strong);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cs-stage-row-body p {
+    color: var(--cs-parchment);
+    font-size: 0.94rem;
+    line-height: 1.62;
+}
+
+.cs-stage-row-sub {
+    color: var(--cs-parchment-muted) !important;
+    font-size: 0.875rem !important;
+}
+
+.cs-workflow-cta-row {
+    margin-top: 24px;
+}
+
+.cs-about-primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--cs-brass);
+    border-radius: 2px;
+    background: var(--cs-brass);
+    color: var(--cs-obsidian);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.cs-about-primary-link:hover {
+    background: var(--cs-brass-soft);
+    border-color: var(--cs-brass-soft);
+}
+
+/* ---------- Technology Specification Ledger ---------- */
+
+.cs-tech-ledger {
+    margin-top: clamp(56px, 7vw, 84px);
+    padding-top: clamp(36px, 4.5vw, 52px);
+    border-top: 1px solid var(--cs-border);
+}
+
+.cs-tech-header {
+    margin-bottom: 24px;
+}
+
+.cs-tech-rows {
+    margin: 0;
+    border-top: 1px solid var(--cs-border-subtle);
+}
+
+.cs-tech-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
+    gap: 12px 32px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--cs-border-subtle);
+}
+
+.cs-tech-name {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: var(--cs-parchment-strong);
+    font-size: 0.96rem;
+    font-weight: 600;
+}
+
+.cs-tech-role {
+    color: var(--cs-brass);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+}
+
+.cs-tech-desc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin: 0;
+    color: var(--cs-parchment-muted);
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+
+.cs-tech-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--cs-brass-soft);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(195, 166, 106, 0.4);
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.cs-tech-link:hover {
+    color: var(--cs-parchment-strong);
+    border-bottom-color: var(--cs-parchment-strong);
+}
+
+/* ---------- Section 3: About the Developer ---------- */
+
+.cs-developer-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+
+.cs-developer-copy {
+    max-width: 920px;
+}
+
+.cs-developer-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 16px;
+    color: var(--cs-parchment-strong);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.cs-developer-sep {
+    color: var(--cs-brass);
+}
+
+.cs-developer-degree {
+    color: var(--cs-parchment-muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.cs-developer-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 60ch;
+    margin-top: 18px;
+}
+
+.cs-developer-prose p {
+    color: var(--cs-parchment);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.cs-developer-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 560px;
+    margin-top: 28px;
+}
+
+.cs-developer-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 1px solid var(--cs-border);
+    border-radius: 3px;
+    background: var(--cs-surface);
+    color: var(--cs-parchment);
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.cs-developer-link:hover {
+    border-color: var(--cs-brass);
+    background: var(--cs-antique);
+    color: var(--cs-parchment-strong);
+}
+
+.cs-developer-link-icon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--cs-brass-soft);
+}
+
+.cs-developer-link-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.cs-developer-link-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cs-developer-link-label {
+    color: var(--cs-parchment-strong);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cs-developer-link-handle {
+    color: var(--cs-parchment-muted);
+    font-size: 0.72rem;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cs-developer-link-arrow {
+    margin-left: auto;
+    color: var(--cs-parchment-muted);
+    font-size: 0.78rem;
+}
+
+.cs-developer-return {
+    margin-top: 24px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+
+@media (max-width: 980px) {
+    .cs-editorial-opening,
+    .cs-workflow-split,
+    .cs-developer-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-workflow-journey {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .cs-stage-connector {
+        display: none;
+    }
+
+}
+
+@media (max-width: 720px) {
+    .cs-about-container,
+    .cs-about-rail-inner {
+        width: min(100% - 32px, 1200px);
+    }
+
+    .cs-about-rail-title {
+        display: none;
+    }
+
+    .cs-chapter-row,
+    .cs-tech-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-system-notes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-developer-links {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 540px) {
+    .cs-workflow-journey {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-carto-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-about-rail-link,
+    .cs-inline-ext-link,
+    .cs-carto-path,
+    .cs-carto-legend-btn,
+    .cs-workflow-step,
+    .cs-stage-connector,
+    .cs-stage-row,
+    .cs-about-primary-link,
+    .cs-tech-link,
+    .cs-developer-link {
+        transition: none;
+    }
+}

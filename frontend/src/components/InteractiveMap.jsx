@@ -20,7 +20,16 @@ const MAP_BOUNDS = CITY_BOUNDS.pad(0.08)
 
 function MapController({ selectedBounds, selectedLocation, mapView }) {
     const map = useMap()
+    const previousLocationRef = useRef(selectedLocation)
+
     useEffect(() => {
+        const locationChanged = previousLocationRef.current !== selectedLocation
+        previousLocationRef.current = selectedLocation
+
+        // Cancel any in-flight map movement before starting the single
+        // transition associated with the latest view/selection state.
+        map.stop()
+
         if (mapView === 'boroughs') {
             // Derive the overview zoom from the real map viewport and borough
             // GeoJSON so every borough remains visible at every screen size.
@@ -30,23 +39,26 @@ function MapController({ selectedBounds, selectedLocation, mapView }) {
                 L.point(8, 8)
             )
             map.setMinZoom(overviewMinZoom)
-            map.fitBounds(CITY_BOUNDS, {
+            map.flyToBounds(CITY_BOUNDS, {
                 padding: [8, 8],
-                maxZoom: overviewMinZoom
+                maxZoom: overviewMinZoom,
+                duration: 1.15,
+                easeLinearity: 0.2
             })
-        } else if (selectedBounds) {
-            map.fitBounds(selectedBounds)
-        }
-    }, [mapView, selectedBounds, map])
-
-    useEffect(() => {
-        if (selectedLocation) {
+        } else if (locationChanged && selectedLocation) {
             map.flyTo(
                 [selectedLocation.latitude, selectedLocation.longitude],
-                Math.max(map.getZoom(), 16)
+                Math.max(map.getZoom(), 16),
+                { duration: 1.05, easeLinearity: 0.2 }
             )
+        } else if (selectedBounds) {
+            map.flyToBounds(selectedBounds, {
+                padding: [8, 8],
+                duration: 1.05,
+                easeLinearity: 0.2
+            })
         }
-    }, [selectedLocation, map])
+    }, [mapView, selectedBounds, selectedLocation, map])
 
     return null
 }

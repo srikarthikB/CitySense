@@ -84,21 +84,38 @@
 
 .nav-brand {
     display: inline-flex;
-    min-height: 44px;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
     flex-shrink: 0;
     align-items: center;
-    gap: 10px;
-    border-radius: 2px;
+    justify-content: center;
+    border-radius: 14px;
     text-decoration: none;
 }
 
-.nav-logo-image {
+.nav-brand:focus-visible,
+.cs-footer-logo-link:focus-visible {
+    outline: 2px solid #c3a66a;
+    outline-offset: 2px;
+}
+
+.cs-logo-image {
     display: block;
-    width: min(250px, 52vw);
-    max-height: 62px;
-    border-radius: 999px;
-    clip-path: inset(0 round 999px);
-    object-fit: contain;
+    flex: none;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cs-logo-image--navbar {
+    width: 64px;
+    height: 64px;
+}
+
+.cs-logo-image--footer {
+    width: 56px;
+    height: 56px;
 }
 
 .nav-menu-toggle {
@@ -1132,6 +1149,87 @@
     background: #eef0ec;
 }
 
+/* CitySense footer and its lightweight information/support destinations. */
+.cs-site-footer {
+    width: 100%;
+    padding: 52px clamp(20px, 5vw, 72px) 20px;
+    border-top: 1px solid rgba(216, 203, 169, 0.18);
+    background: #171712;
+    color: #d8cba9;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.cs-footer-main {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.6fr) repeat(4, minmax(120px, 1fr));
+    gap: clamp(24px, 4vw, 64px);
+    width: min(100%, 1440px);
+    margin: 0 auto;
+    padding: 4px 0 42px;
+}
+
+.cs-footer-brand { max-width: 310px; }
+.cs-footer-logo-link { display: inline-flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 14px; }
+.cs-footer-description { margin-top: 14px; color: rgba(216, 203, 169, 0.78); font-size: 0.875rem; line-height: 1.65; }
+.cs-footer-slogan { margin-top: 18px; color: #c3a66a; font-family: Anton, Impact, sans-serif; font-size: 1.1rem; letter-spacing: 0.025em; }
+.cs-footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+.cs-footer-column h2 { margin: 3px 0 7px; color: #c3a66a; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.cs-footer-column a,
+.cs-footer-column > span { color: rgba(216, 203, 169, 0.8); font-size: 0.84rem; line-height: 1.4; text-decoration: none; transition: color 140ms ease; }
+.cs-footer-column a:hover { color: #f0e4c4; }
+.cs-footer-column a:focus-visible,
+.cs-footer-bottom a:focus-visible { outline-color: #c3a66a; }
+.cs-footer-resource-note { max-width: 160px; }
+.cs-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: min(100%, 1440px); margin: 0 auto; padding-top: 18px; border-top: 1px solid rgba(216, 203, 169, 0.14); }
+.cs-footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; color: rgba(216, 203, 169, 0.66); font-size: 0.75rem; }
+.cs-footer-legal-note { color: rgba(216, 203, 169, 0.48); }
+.cs-footer-socials { display: flex; align-items: center; gap: 16px; }
+.cs-footer-socials a,
+.cs-footer-social-unconfigured { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; color: rgba(216, 203, 169, 0.7); }
+.cs-footer-socials a:hover { color: #c3a66a; }
+.cs-footer-social-unconfigured { opacity: 0.35; cursor: not-allowed; }
+.cs-footer-socials svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
+.cs-footer-socials svg .cs-social-dot { fill: currentColor; stroke: none; }
+
+.cs-information-content,
+.cs-support-content { width: min(100% - 40px, 1080px); margin: 0 auto; padding: clamp(72px, 12vw, 150px) 0; color: #d8cba9; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.cs-information-page { background: #302719; }
+.cs-information-section { min-height: 40vh; padding: 36px 0; border-bottom: 1px solid rgba(216, 203, 169, 0.18); scroll-margin-top: 110px; }
+.cs-information-section h1,
+.cs-information-section h2,
+.cs-support-content h1 { margin: 8px 0 16px; color: #f0e4c4; font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 0.015em; }
+.cs-information-section h1,
+.cs-support-content h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.cs-information-section h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+.cs-information-section p:not(.cs-information-kicker) { color: rgba(216, 203, 169, 0.78); }
+.cs-information-kicker { color: #c3a66a; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.cs-support-content { min-height: 55vh; }
+.cs-support-back { display: inline-block; margin-bottom: 34px; color: #c3a66a; font-size: 0.85rem; text-decoration: none; }
+.cs-support-form { display: grid; gap: 18px; max-width: 640px; margin-top: 28px; }
+.cs-support-form label { display: grid; gap: 8px; color: #e2d6b6; font-size: 0.86rem; }
+.cs-support-form select,
+.cs-support-form textarea { width: 100%; padding: 11px 12px; border: 1px solid rgba(216, 203, 169, 0.3); border-radius: 3px; background: #211d16; color: #f0e4c4; font: inherit; }
+.cs-support-form textarea { resize: vertical; }
+.cs-support-form button { justify-self: start; min-height: 40px; padding: 0 16px; border: 1px solid #c3a66a; border-radius: 2px; background: #302719; color: #f0e4c4; cursor: pointer; }
+.cs-support-form button:hover { background: rgba(195, 166, 106, 0.16); }
+.cs-support-status { max-width: 640px; color: #d8cba9; font-size: 0.84rem; }
+.cs-contact-details { display: grid; gap: 12px; margin-top: 24px; color: rgba(216, 203, 169, 0.78); }
+.cs-contact-details a { color: #c3a66a; }
+
+@media (max-width: 1050px) {
+    .cs-footer-main { grid-template-columns: repeat(4, minmax(130px, 1fr)); }
+    .cs-footer-brand { grid-column: 1 / -1; max-width: 420px; }
+}
+
+@media (max-width: 680px) {
+    .cs-site-footer { padding-top: 38px; }
+    .cs-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; padding-bottom: 32px; }
+    .cs-footer-brand { grid-column: 1 / -1; }
+    .cs-footer-bottom { align-items: flex-start; flex-direction: column; }
+    .cs-information-content,
+    .cs-support-content { width: min(100% - 32px, 1080px); }
+}
+
 .footer-top {
     align-items: flex-start;
     padding-bottom: 26px;
@@ -1244,5 +1342,1081 @@
 
     .nav-content {
         min-height: 68px;
+    }
+}
+
+/* ==========================================================================
+   Support Pages: Help Center (/help), Contact Us (/contact),
+   and Send Feedback (/feedback). Extended CitySense Vintage Intelligence
+   design language. Preserves Navbar, Footer, Homepage, Predict, and About.
+   ========================================================================== */
+
+.cs-support-shell {
+    background: #171712;
+    color: #D8CBA9;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.cs-sup-main {
+    width: 100%;
+    margin-top: -84px;
+    background: #171712;
+}
+
+@media (min-width: 761px) {
+    .cs-sup-main {
+        margin-top: -90px;
+    }
+}
+
+.cs-sup-container {
+    width: min(100% - 40px, 1200px);
+    margin: 0 auto;
+}
+
+.cs-sup-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: rgba(216, 203, 169, 0.56);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cs-sup-breadcrumb a {
+    color: rgba(216, 203, 169, 0.74);
+    text-decoration: none;
+    transition: color 140ms ease;
+}
+
+.cs-sup-breadcrumb a:hover {
+    color: #D9C292;
+}
+
+.cs-sup-kicker {
+    margin: 0 0 10px;
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cs-sup-display {
+    margin: 0;
+    color: #ECE3CB;
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+}
+
+.cs-sup-section-title {
+    margin: 0;
+    color: #ECE3CB;
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.7rem, 2.9vw, 2.35rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.015em;
+}
+
+.cs-sup-lead {
+    max-width: 56ch;
+    margin-top: 14px;
+    color: #A69C84;
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+
+/* Shared restrained form controls & buttons */
+
+.cs-sup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cs-sup-field label {
+    color: #ECE3CB;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.cs-sup-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cs-sup-hint {
+    color: #A69C84;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+}
+
+.cs-sup-field input,
+.cs-sup-field select,
+.cs-sup-field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid rgba(195, 166, 106, 0.28);
+    border-radius: 2px;
+    background: #12120E;
+    color: #ECE3CB;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.cs-sup-field input::placeholder,
+.cs-sup-field textarea::placeholder {
+    color: rgba(166, 156, 132, 0.68);
+}
+
+.cs-sup-field input:hover,
+.cs-sup-field select:hover,
+.cs-sup-field textarea:hover {
+    border-color: rgba(195, 166, 106, 0.52);
+}
+
+.cs-sup-field input:focus,
+.cs-sup-field select:focus,
+.cs-sup-field textarea:focus {
+    outline: none;
+    border-color: #C3A66A;
+    background: #161510;
+}
+
+.cs-sup-field input[aria-invalid='true'],
+.cs-sup-field textarea[aria-invalid='true'] {
+    border-color: #F04438;
+}
+
+.cs-sup-field textarea {
+    resize: vertical;
+    min-height: 132px;
+}
+
+.cs-sup-error {
+    margin: 0;
+    color: #F4968F;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.cs-sup-alert {
+    padding: 12px 14px;
+    border: 1px solid rgba(240, 68, 56, 0.48);
+    border-radius: 2px;
+    background: rgba(240, 68, 56, 0.08);
+    color: #F9BDB8;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.cs-sup-form-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding-top: 6px;
+}
+
+.cs-sup-disclaimer {
+    max-width: 44ch;
+    color: #A69C84;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.cs-sup-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 2px;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cs-sup-btn--primary {
+    border: 1px solid #C3A66A;
+    background: #C3A66A;
+    color: #171712;
+}
+
+.cs-sup-btn--primary:hover {
+    border-color: #D9C292;
+    background: #D9C292;
+}
+
+.cs-sup-btn--secondary {
+    border: 1px solid rgba(195, 166, 106, 0.46);
+    background: transparent;
+    color: #ECE3CB;
+}
+
+.cs-sup-btn--secondary:hover {
+    border-color: #C3A66A;
+    background: rgba(48, 39, 25, 0.75);
+}
+
+.cs-sup-inline-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #D9C292;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgba(195, 166, 106, 0.45);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 140ms ease;
+}
+
+.cs-sup-inline-btn:hover {
+    color: #ECE3CB;
+}
+
+.cs-sup-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #D9C292;
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(195, 166, 106, 0.42);
+    padding-bottom: 1px;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.cs-sup-text-link:hover {
+    color: #ECE3CB;
+    border-bottom-color: #ECE3CB;
+}
+
+.cs-sup-confirmation {
+    padding: 28px;
+    border: 1px solid rgba(195, 166, 106, 0.45);
+    border-radius: 3px;
+    background: #1E1C16;
+}
+
+.cs-sup-confirmation-kicker {
+    margin: 0 0 8px;
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cs-sup-confirmation h2,
+.cs-sup-confirmation h3 {
+    margin: 0 0 10px;
+    color: #ECE3CB;
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+}
+
+.cs-sup-confirmation > p:not(.cs-sup-confirmation-kicker) {
+    max-width: 58ch;
+    color: #D8CBA9;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.cs-draft-summary {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 16px 0;
+    border-top: 1px solid rgba(216, 203, 169, 0.14);
+    border-bottom: 1px solid rgba(216, 203, 169, 0.14);
+}
+
+.cs-draft-summary > div {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 0.85rem;
+}
+
+.cs-draft-summary dt {
+    color: #A69C84;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.cs-draft-summary dd {
+    margin: 0;
+    color: #ECE3CB;
+    overflow-wrap: anywhere;
+}
+
+.cs-sup-confirmation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 22px;
+}
+
+/* ==========================================================================
+   A. Help Center (/help): Documentation Masthead + Topic Rail + FAQ Ledger
+   ========================================================================== */
+
+.cs-help-masthead {
+    padding: clamp(118px, 12vw, 152px) 0 clamp(38px, 4.5vw, 56px);
+    background: #12120E;
+    border-bottom: 1px solid rgba(195, 166, 106, 0.22);
+}
+
+.cs-help-masthead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: end;
+}
+
+.cs-help-search-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cs-help-search-label {
+    color: #D8CBA9;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.cs-help-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cs-help-search-icon {
+    position: absolute;
+    left: 14px;
+    width: 17px;
+    height: 17px;
+    color: #C3A66A;
+    pointer-events: none;
+}
+
+.cs-help-search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 68px 0 42px;
+    border: 1px solid rgba(195, 166, 106, 0.42);
+    border-radius: 2px;
+    background: #171712;
+    color: #ECE3CB;
+    font-size: 0.94rem;
+    transition: border-color 150ms ease;
+}
+
+.cs-help-search-input::placeholder {
+    color: rgba(166, 156, 132, 0.72);
+}
+
+.cs-help-search-input:focus {
+    outline: none;
+    border-color: #C3A66A;
+}
+
+.cs-help-search-clear {
+    position: absolute;
+    right: 10px;
+    padding: 5px 8px;
+    border: 0;
+    background: transparent;
+    color: #D9C292;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+.cs-help-search-meta {
+    margin: 0;
+    color: #A69C84;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+.cs-help-body {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.28fr) minmax(0, 0.72fr);
+    gap: clamp(32px, 5vw, 68px);
+    align-items: start;
+    padding-top: clamp(40px, 5vw, 68px);
+    padding-bottom: clamp(56px, 6vw, 84px);
+}
+
+.cs-help-sidebar {
+    position: sticky;
+    top: 112px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cs-help-sidebar-heading {
+    margin: 0;
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cs-help-topic-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(216, 203, 169, 0.14);
+}
+
+.cs-help-topic-list li {
+    border-bottom: 1px solid rgba(216, 203, 169, 0.12);
+}
+
+.cs-help-topic-btn {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 8px;
+    border: 0;
+    background: transparent;
+    color: #A69C84;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+.cs-help-topic-btn:hover {
+    color: #ECE3CB;
+    background: rgba(216, 203, 169, 0.04);
+}
+
+.cs-help-topic-btn.is-active {
+    color: #ECE3CB;
+    background: rgba(48, 39, 25, 0.72);
+    font-weight: 500;
+}
+
+.cs-help-topic-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.cs-help-topic-index {
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+}
+
+.cs-help-topic-count {
+    color: rgba(216, 203, 169, 0.56);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+}
+
+.cs-help-sidebar-note {
+    padding-top: 16px;
+    border-top: 1px solid rgba(195, 166, 106, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cs-help-sidebar-note-title {
+    color: #ECE3CB;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.cs-help-sidebar-note-copy {
+    color: #A69C84;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.cs-help-ledger-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(195, 166, 106, 0.34);
+}
+
+.cs-help-ledger-head h2 {
+    margin: 0;
+    color: #ECE3CB;
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+}
+
+.cs-faq-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-faq-item {
+    border-bottom: 1px solid rgba(216, 203, 169, 0.14);
+    transition: background-color 150ms ease;
+}
+
+.cs-faq-item.is-open {
+    background: rgba(30, 28, 22, 0.68);
+}
+
+.cs-faq-heading {
+    margin: 0;
+}
+
+.cs-faq-trigger {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px;
+    grid-template-areas:
+        'meta toggle'
+        'question toggle';
+    gap: 6px 16px;
+    align-items: center;
+    padding: 20px 14px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cs-faq-trigger:hover .cs-faq-question {
+    color: #F4EBD3;
+}
+
+.cs-faq-trigger-meta {
+    grid-area: meta;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-faq-num {
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+}
+
+.cs-faq-topic {
+    color: #A69C84;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cs-faq-question {
+    grid-area: question;
+    color: #ECE3CB;
+    font-size: 1.03rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: color 140ms ease;
+}
+
+.cs-faq-toggle-glyph {
+    grid-area: toggle;
+    justify-self: end;
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.cs-faq-panel {
+    padding: 0 54px 22px 14px;
+}
+
+.cs-faq-panel p {
+    max-width: 65ch;
+    color: #D8CBA9;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.cs-help-empty {
+    padding: 40px 24px;
+    border-bottom: 1px solid rgba(216, 203, 169, 0.14);
+    background: #1B1914;
+}
+
+.cs-help-empty h3 {
+    margin: 0 0 8px;
+    color: #ECE3CB;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.cs-help-empty p {
+    max-width: 52ch;
+    color: #A69C84;
+    font-size: 0.92rem;
+}
+
+.cs-help-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cs-help-report {
+    margin-top: clamp(48px, 6vw, 72px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid rgba(195, 166, 106, 0.34);
+}
+
+.cs-help-report-head {
+    max-width: 58ch;
+    margin-bottom: 24px;
+}
+
+.cs-help-report-intro {
+    margin-top: 10px;
+    color: #A69C84;
+    font-size: 0.94rem;
+    line-height: 1.62;
+}
+
+.cs-help-report-form {
+    display: grid;
+    gap: 18px;
+    max-width: 640px;
+}
+
+.cs-help-handoff {
+    padding: clamp(36px, 4.5vw, 52px) 0;
+    background: #231D14;
+    border-top: 1px solid rgba(195, 166, 106, 0.24);
+}
+
+.cs-help-handoff-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+}
+
+.cs-help-handoff-title {
+    margin: 0;
+    color: #ECE3CB;
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+}
+
+.cs-help-handoff-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   B. Contact Us (/contact): Direct Asymmetric Correspondence Layout
+   ========================================================================== */
+
+.cs-contact-main {
+    padding: clamp(118px, 12vw, 152px) 0 clamp(68px, 8vw, 104px);
+    background: #171712;
+}
+
+.cs-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(36px, 6vw, 84px);
+    align-items: start;
+}
+
+.cs-contact-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-channel-list {
+    margin: 34px 0 0;
+    border-top: 1px solid rgba(195, 166, 106, 0.3);
+}
+
+.cs-channel-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(216, 203, 169, 0.14);
+}
+
+.cs-channel-row dt {
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cs-channel-row dd {
+    margin: 0;
+}
+
+.cs-channel-email-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+}
+
+.cs-channel-value {
+    color: #ECE3CB;
+    font-size: 0.98rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 140ms ease;
+}
+
+.cs-channel-value:hover {
+    color: #D9C292;
+}
+
+.cs-channel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ECE3CB;
+    font-size: 0.96rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 140ms ease;
+}
+
+.cs-channel-link:hover {
+    color: #D9C292;
+}
+
+.cs-channel-muted {
+    color: #A69C84;
+    font-size: 0.9rem;
+}
+
+.cs-contact-routing {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(216, 203, 169, 0.12);
+    color: #A69C84;
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.cs-contact-routing-label {
+    color: #D8CBA9;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.cs-contact-form-panel {
+    padding: clamp(24px, 3.6vw, 40px);
+    border: 1px solid rgba(195, 166, 106, 0.28);
+    border-radius: 3px;
+    background: #1E1C16;
+}
+
+.cs-contact-panel-head {
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(216, 203, 169, 0.12);
+}
+
+.cs-contact-panel-head h2 {
+    margin: 0 0 8px;
+    color: #ECE3CB;
+    font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+}
+
+.cs-contact-panel-head p {
+    max-width: 58ch;
+    color: #A69C84;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.cs-contact-form {
+    display: grid;
+    gap: 20px;
+}
+
+.cs-contact-row-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* ==========================================================================
+   C. Send Feedback (/feedback): Centered Antique Workshop Composer
+   ========================================================================== */
+
+.cs-feedback-container {
+    width: min(100% - 40px, 860px);
+}
+
+.cs-feedback-masthead {
+    padding: clamp(118px, 12vw, 152px) 0 clamp(40px, 5vw, 58px);
+    background: #251E15;
+    border-bottom: 1px solid rgba(195, 166, 106, 0.28);
+}
+
+.cs-feedback-body {
+    padding-top: clamp(38px, 5vw, 60px);
+    padding-bottom: clamp(68px, 8vw, 104px);
+}
+
+.cs-feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.cs-feedback-step {
+    margin: 0;
+    padding: 0 0 34px;
+    border: 0;
+    border-bottom: 1px solid rgba(216, 203, 169, 0.14);
+    margin-bottom: 34px;
+}
+
+.cs-feedback-step:last-of-type {
+    margin-bottom: 24px;
+}
+
+.cs-feedback-step-legend {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 18px;
+    color: #ECE3CB;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.cs-feedback-step-num {
+    color: #C3A66A;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.cs-feedback-optional {
+    color: #A69C84;
+    font-size: 0.84rem;
+    font-weight: 400;
+}
+
+.cs-feedback-type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cs-feedback-type-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid rgba(216, 203, 169, 0.16);
+    border-radius: 3px;
+    background: #1B1914;
+    color: #D8CBA9;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.cs-feedback-type-card:hover {
+    border-color: rgba(195, 166, 106, 0.5);
+    background: #221E17;
+}
+
+.cs-feedback-type-card.is-selected {
+    border-color: #C3A66A;
+    background: #302719;
+}
+
+.cs-feedback-type-title {
+    color: #ECE3CB;
+    font-size: 0.96rem;
+    font-weight: 600;
+}
+
+.cs-feedback-type-desc {
+    color: #A69C84;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.cs-feedback-type-card.is-selected .cs-feedback-type-desc {
+    color: #D8CBA9;
+}
+
+.cs-feedback-context-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.cs-feedback-reply-field {
+    margin-top: 20px;
+    max-width: 420px;
+}
+
+.cs-feedback-confirmation {
+    margin-bottom: 32px;
+}
+
+.cs-feedback-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 44px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(216, 203, 169, 0.14);
+    color: #A69C84;
+    font-size: 0.88rem;
+}
+
+/* ---------- Support Pages Responsive Breakpoints ---------- */
+
+@media (max-width: 960px) {
+    .cs-help-masthead-grid,
+    .cs-help-body,
+    .cs-contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-help-sidebar {
+        position: static;
+    }
+
+    .cs-help-topic-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        border-top: 0;
+    }
+
+    .cs-help-topic-list li {
+        border-bottom: 0;
+    }
+
+    .cs-help-topic-btn {
+        width: auto;
+        min-height: 40px;
+        padding: 6px 10px;
+        border: 1px solid rgba(216, 203, 169, 0.16);
+        border-radius: 2px;
+    }
+
+    .cs-help-topic-btn.is-active {
+        border-color: #C3A66A;
+    }
+}
+
+@media (max-width: 640px) {
+    .cs-sup-container,
+    .cs-feedback-container {
+        width: min(100% - 32px, 1200px);
+    }
+
+    .cs-contact-row-two,
+    .cs-feedback-type-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-faq-panel {
+        padding-right: 14px;
+    }
+
+    .cs-draft-summary > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-sup-breadcrumb a,
+    .cs-sup-field input,
+    .cs-sup-field select,
+    .cs-sup-field textarea,
+    .cs-sup-btn,
+    .cs-sup-inline-btn,
+    .cs-sup-text-link,
+    .cs-help-search-input,
+    .cs-help-topic-btn,
+    .cs-faq-item,
+    .cs-faq-question,
+    .cs-channel-value,
+    .cs-channel-link,
+    .cs-feedback-type-card {
+        transition: none;
     }
 }
